@@ -1,69 +1,38 @@
-# Prerequisites
-*.d
+#include <iostream>
+using namespace std;
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+int main() {
+    double firstNumber, secondNumber;
+    char operation;
 
-# Precompiled Headers
-*.gch
-*.pch
+    cout << "Enter first number: ";
+    cin >> firstNumber;
 
-# Linker files
-*.ilk
+    cout << "Enter operation (+, -, *, /): ";
+    cin >> operation;
 
-# Debugger Files
-*.pdb
+    cout << "Enter second number: ";
+    cin >> secondNumber;
 
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
+    if (operation == '+') {
+        cout << "Result: " << firstNumber + secondNumber;
+    }
+    else if (operation == '-') {
+        cout << "Result: " << firstNumber - secondNumber;
+    }
+    else if (operation == '*') {
+        cout << "Result: " << firstNumber * secondNumber;
+    }
+    else if (operation == '/') {
+        if (secondNumber != 0) {
+            cout << "Result: " << firstNumber / secondNumber;
+        } else {
+            cout << "Error: Cannot divide by zero!";
+        }
+    }
+    else {
+        cout << "Invalid operation!";
+    }
 
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# Build directories
-build/
-Build/
-build-*/
-
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
-
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
+    return 0;
+}
